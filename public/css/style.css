@@ -1,0 +1,321 @@
+/* ========== variables ========== */
+:root{
+  --ivy-black: #131313;
+  --ivy-muted: #7a7a7a;
+  --ivy-accent: #c87b3b; /* warm gold used for badges */
+  --ivy-white: #ffffff;
+  --container-max: 1200px;
+  --radius-xl: 60px;
+  --radius-md: 12px;
+  --card-shadow: 0 6px 18px rgba(18,18,18,0.06);
+  --card-shadow-strong: 0 12px 30px rgba(18,18,18,0.12);
+}
+
+/* ========== base ========== */
+html,body{
+  height:100%;
+}
+body{
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  color:var(--ivy-black);
+  line-height:1.45;
+  background:#fff;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* container override for consistent width */
+.container{
+  max-width: var(--container-max);
+}
+
+/* ========== Header ========== */
+header.bg-white{
+  background: #fff;
+  border-bottom: 1px solid #eee;
+  z-index: 1000;
+}
+header .navbar-brand img{
+  height:44px;
+  display:block;
+}
+
+/* top nav items */
+header .nav .nav-link{
+  color:var(--ivy-black);
+  text-transform: uppercase;
+  font-weight:600;
+  letter-spacing: .04em;
+  padding: .5rem 0.9rem;
+}
+header .nav .nav-link:hover{
+  color:var(--ivy-accent);
+}
+
+/* small icons to the right - keep spacing */
+.header-icons{
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+
+/* ========== Main Slider / Hero ========== */
+#mainCarousel{
+  margin: 30px 0;
+  padding: 0 30px;
+}
+.carousel-inner .carousel-item img{
+  width:100%;
+  height:520px;
+  object-fit:cover;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--card-shadow-strong);
+}
+
+/* Left text panel style (for hero with overlay) */
+.hero-overlay {
+  position: absolute;
+  left: 60px;
+  top: 80px;
+  max-width: 520px;
+  color: #fff;
+  z-index: 10;
+  text-shadow: 0 8px 20px rgba(0,0,0,0.45);
+}
+.hero-overlay h1{
+  font-size:48px;
+  font-weight:700;
+  margin-bottom:12px;
+  letter-spacing: -0.02em;
+}
+.hero-overlay p{
+  color: rgba(255,255,255,0.95);
+  margin-bottom:20px;
+  font-size:15px;
+}
+
+/* carousel controls style */
+.carousel-control-prev-icon,
+.carousel-control-next-icon{
+  background-color: rgba(255,255,255,0.9);
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+  background-size: 14px 14px;
+}
+.carousel-indicators [data-bs-target]{
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background-color: rgba(255,255,255,0.8);
+  opacity:1;
+  border: none;
+}
+
+/* ========== Section headings ========== */
+.section-title{
+  font-size:32px;
+  font-weight:700;
+  text-align:center;
+  letter-spacing:.12em;
+  margin-bottom:18px;
+}
+
+/* ========== Product Cards ========== */
+.card.product {
+  border: none;
+  border-radius: 10px;
+  transition: transform .22s ease, box-shadow .22s ease;
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+}
+.card.product:hover{
+  transform: translateY(-8px);
+  box-shadow: var(--card-shadow-strong);
+}
+.card.product .card-img-top{
+  height: 340px;
+  object-fit: cover;
+  display:block;
+  transition: transform .35s ease;
+}
+.card.product:hover .card-img-top{
+  transform: scale(1.03);
+}
+.card.product .card-body{
+  padding: 14px;
+}
+.card.product h6{
+  font-size:15px;
+  margin-bottom:6px;
+  font-weight:600;
+  color:var(--ivy-black);
+}
+.card.product .price{
+  color: var(--ivy-black);
+  font-weight:700;
+  font-size:16px;
+}
+
+/* badges - NEW and SALE */
+.badge-ivy{
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: var(--ivy-accent);
+  color: white;
+  padding:8px 12px;
+  border-radius: 10px 10px 10px 4px;
+  font-weight:700;
+  font-size:12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+/* sale percent circle */
+.sale-circle{
+  position:absolute;
+  top:12px;
+  right:12px;
+  background: #e76a3c;
+  color:#fff;
+  width:44px;
+  height:44px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:50%;
+  font-weight:700;
+  font-size:13px;
+  box-shadow:0 6px 16px rgba(0,0,0,0.12);
+}
+
+/* product color / swatches */
+.product-swatches{
+  display:flex;
+  gap:8px;
+  align-items:center;
+  justify-content:center;
+  margin:10px 0 6px;
+}
+.swatch{
+  width:16px;
+  height:16px;
+  border-radius:50%;
+  border:1px solid rgba(0,0,0,0.08);
+}
+
+/* add to cart icon bottom right */
+.card .add-lock{
+  position:absolute;
+  right:14px;
+  bottom:14px;
+  background:#111;
+  color:#fff;
+  border-radius:8px;
+  padding:8px;
+  width:36px;
+  height:36px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* ========== Gallery style ========== */
+.gallery-grid img{
+  width:100%;
+  height:220px;
+  object-fit:cover;
+  border-radius:8px;
+  box-shadow: var(--card-shadow);
+}
+
+/* ========== Footer ========== */
+footer.bg-dark{
+  background:#111;
+}
+footer p, footer a{
+  color: rgba(255,255,255,0.85);
+}
+
+/* ========== Responsive tweaks ========== */
+@media (max-width: 991px){
+  .carousel-inner .carousel-item img{
+    height: 380px;
+  }
+  .hero-overlay { left: 24px; top: 36px; max-width: 320px; }
+  .hero-overlay h1 { font-size:28px; }
+  .card.product .card-img-top { height: 260px; }
+}
+
+@media (max-width: 575px){
+  header .nav { display:none; }
+  .banner { height:220px; }
+  .card.product .card-img-top { height:200px; }
+  .hero-overlay { display:none; }
+}
+/* ========== Dropdown Hover (Mega Menu) ========== */
+header {
+  position: relative;
+  z-index: 2000;
+  overflow: visible;
+}
+
+header .nav .nav-item.dropdown {
+  position: static; /* giữ vị trí cố định để menu con full width */
+}
+
+header .nav .nav-item .dropdown-menu {
+  display: block;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all 0.3s ease;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background: #fff;
+  border: none;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+  z-index: 1500;
+  pointer-events: none;
+}
+
+header .nav .nav-item.dropdown:hover > .dropdown-menu,
+header .nav .nav-item.dropdown:focus-within > .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* Link trong dropdown */
+header .dropdown-menu a {
+  text-decoration: none;
+  color: #131313;
+  transition: all 0.2s ease;
+}
+
+header .dropdown-menu a:hover {
+  color: var(--ivy-accent);
+  transform: translateX(4px);
+}
+
+/* Giữ container trong dropdown không bị đẩy */
+header .dropdown-menu .container {
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+/* Giảm khoảng cách menu lớn trên mobile */
+@media (max-width: 991px) {
+  header .dropdown-menu {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    box-shadow: none;
+    padding: 0;
+  }
+}
