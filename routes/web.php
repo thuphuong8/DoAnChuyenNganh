@@ -3,7 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\AuthController;
-use Illuminate\Foundation\Auth\EmailVerificationRequest;
+use App\Http\Controllers\CategoryController;
 use Illuminate\Http\Request;
 
 // Trang chủ (cho tất cả)
@@ -12,9 +12,10 @@ Route::get('/', function () {
 })->name('home');
 
 // Giỏ hàng
-Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
-Route::get('/add-to-cart/{id}', [CartController::class, 'addToCart'])->name('cart.add');
-Route::get('/remove-from-cart/{id}', [CartController::class, 'remove'])->name('cart.remove');
+Route::post('/cart/add', [CartController::class, 'add'])->name('cart.add'); // AJAX thêm sản phẩm
+Route::delete('/cart/remove/{id}', [CartController::class, 'removeAjax'])->name('cart.remove.ajax'); // AJAX xóa sản phẩm
+Route::post('/cart/update/{id}', [CartController::class, 'updateAjax'])->name('cart.update.ajax'); // AJAX update số lượng
+Route::get('/cart', [CartController::class, 'index'])->name('cart.index'); // Trang giỏ hàng bình thường
 
 // Đăng nhập / Đăng ký / Đăng xuất
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
@@ -50,6 +51,8 @@ Route::view('/blog-detail', 'blog-detail')->name('blog-detail');
 Route::view('/settings', 'settings')->name('settings');
 Route::view('/orders', 'orders')->name('orders');
 
-use App\Http\Controllers\CategoryController;
-
-Route::get('/nu/{slug}', [CategoryController::class, 'show'])->name('women.category');
+// Category
+Route::get('/nu', [CategoryController::class, 'nu'])->name('category.nu');
+Route::get('/nam', [CategoryController::class, 'nam'])->name('category.nam');
+Route::get('/sale', [CategoryController::class, 'sale'])->name('category.sale');
+Route::get('/bo-suu-tap', [CategoryController::class, 'collection'])->name('category.collection');
